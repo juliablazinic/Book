@@ -1,0 +1,1116 @@
+/* Global styles */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+:root {
+  /* Gender‑neutral modern palette */
+  --primary-color: #f7f8fa;
+  --accent-color: #7c8db5;
+  --text-color: #2a2d3a;
+  --glass-bg: rgba(255, 255, 255, 0.5);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --blur: 20px;
+}
+
+/* Dark mode overrides on body.dark-mode */
+body.dark-mode {
+  --primary-color: #1e2235;
+  --accent-color: #7c8db5;
+  --text-color: #eaeef5;
+  --glass-bg: rgba(30, 34, 53, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  color: var(--text-color);
+  background: linear-gradient(to bottom, var(--primary-color), var(--primary-color));
+  backdrop-filter: none;
+  overflow-x: hidden;
+}
+
+/* Dark mode background tint */
+body.dark-mode {
+  background: linear-gradient(to bottom, var(--primary-color), var(--primary-color));
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+nav.glass {
+  background: var(--glass-bg);
+  border-bottom: 1px solid var(--glass-border);
+  backdrop-filter: blur(var(--blur));
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+nav .logo {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+}
+
+nav ul li {
+  margin: 0;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: var(--text-color);
+  font-weight: 500;
+  padding: 0.3rem 0.6rem;
+  border-radius: 8px;
+  transition: background 0.3s, color 0.3s;
+}
+
+nav ul li a.active,
+nav ul li a:hover {
+  background: var(--accent-color);
+  color: #fff;
+}
+
+main {
+  padding: 1rem;
+}
+
+section.page {
+  display: none;
+  animation: fadeIn 0.6s ease forwards;
+}
+
+section.page.active {
+  display: block;
+}
+
+h1 {
+  margin-top: 0;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+#search {
+  width: 100%;
+  max-width: 400px;
+  padding: 0.6rem;
+  margin-bottom: 1rem;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(10px);
+  outline: none;
+  font-size: 1rem;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.filters select {
+  padding: 0.4rem 0.6rem;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(10px);
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  transition: transform 0.4s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+.card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.card .card-content {
+  padding: 0.5rem;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--blur));
+  border-top: 1px solid var(--glass-border);
+  color: var(--text-color);
+}
+
+.card .card-content h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.card .card-content p {
+  margin: 0.2rem 0 0;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+/* Price text on cards and modal */
+.price {
+  font-weight: 600;
+  color: var(--accent-color);
+  margin-top: 0.2rem;
+}
+
+/* Recommended section styling */
+#recommended-section {
+  margin-bottom: 1.5rem;
+}
+#recommended-section h2 {
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+/* Annotation styles */
+.annotation-section {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.annotation-section textarea {
+  width: 100%;
+  min-height: 60px;
+  padding: 0.5rem;
+  border-radius: 8px;
+  border: none;
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(10px);
+  resize: vertical;
+}
+.annotation-section button {
+  align-self: flex-start;
+  padding: 0.4rem 0.8rem;
+  background: var(--accent-color);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.saved-note {
+  margin-top: 0.3rem;
+  font-style: italic;
+  color: #666;
+}
+
+/* Reviews section */
+#reviews-section {
+  margin-top: 1rem;
+}
+#reviews-section h3 {
+  margin-bottom: 0.5rem;
+}
+#reviews-list {
+  max-height: 200px;
+  overflow-y: auto;
+  margin-bottom: 0.5rem;
+}
+#reviews-list .review-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 0.5rem;
+}
+#reviews-list .review-item img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 0.5rem;
+}
+#review-input {
+  width: 100%;
+  min-height: 60px;
+  padding: 0.5rem;
+  border-radius: 8px;
+  border: none;
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(10px);
+  resize: vertical;
+}
+#submit-review {
+  padding: 0.4rem 0.8rem;
+  background: var(--accent-color);
+  border: none;
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+/* Canvas sizing for charts */
+canvas {
+  max-width: 400px;
+  max-height: 400px;
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 1rem auto;
+}
+
+/* Friends section */
+#friends-section {
+  margin-top: 1.5rem;
+}
+#friends-section h2 {
+  margin-bottom: 0.5rem;
+}
+#friends-list, #user-results {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+#friends-list .friend, #user-results .user-item {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--blur));
+  padding: 0.4rem 0.6rem;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+#friends-list .friend span, #user-results .user-item span {
+  font-weight: 500;
+}
+#friends-list .friend button, #user-results .user-item button {
+  padding: 0.2rem 0.5rem;
+  background: var(--accent-color);
+  border: none;
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+#search-users {
+  width: 100%;
+  max-width: 300px;
+  padding: 0.5rem;
+  margin: 0.5rem 0;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(10px);
+  font-family: inherit;
+}
+
+/* Author section */
+#author-section {
+  margin-top: 1.5rem;
+}
+#author-books {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+#author-books .author-book-card {
+  padding: 0.6rem;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--blur));
+  border-radius: 12px;
+  color: var(--text-color);
+}
+#author-books .author-book-card h4 {
+  margin: 0;
+}
+#author-books .author-book-card p {
+  margin: 0.2rem 0;
+  font-size: 0.9rem;
+}
+
+/* Modal styles */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease;
+}
+
+.modal.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-content {
+  max-width: 600px;
+  padding: 1.5rem;
+  border-radius: 20px;
+  position: relative;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--primary-color);
+  color: var(--text-color);
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* Image slider arrows */
+.image-arrow {
+  position: absolute;
+  top: 40%;
+  transform: translateY(-50%);
+  font-size: 2rem;
+  color: var(--text-color);
+  cursor: pointer;
+  user-select: none;
+  padding: 0 0.5rem;
+  z-index: 10;
+}
+.image-arrow.left {
+  left: 10px;
+}
+.image-arrow.right {
+  right: 10px;
+}
+
+.image-slider {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Ensure modal images auto-size while filling width */
+#modal-images img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Reading overlay specific styles */
+#reading-content {
+  width: 80%;
+  max-height: 80vh;
+  overflow-y: auto;
+  position: relative;
+}
+#reading-text {
+  white-space: pre-line;
+  line-height: 1.6;
+  max-height: 70vh;
+  overflow-y: auto;
+  font-family: 'Georgia', serif;
+  font-size: 1.1rem;
+  padding: 1rem;
+  background: var(--glass-bg);
+  border-radius: 12px;
+}
+#reader-progress-bar {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.3);
+  height: 6px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 0.5rem;
+}
+#reader-progress {
+  height: 100%;
+  width: 0%;
+  background: var(--accent-color);
+  border-radius: 4px;
+}
+.reader-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+.reader-controls button {
+  background: var(--accent-color);
+  border: none;
+  color: #fff;
+  padding: 0.3rem 0.8rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+  font-size: 0.9rem;
+}
+.reader-controls button:hover {
+  background: #a686be;
+}
+
+/* Progress bar for cards in library/wishlist/finished */
+.progress-container-card {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.3);
+  height: 6px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 0.3rem;
+}
+.progress-container-card .progress {
+  height: 100%;
+  width: 0%;
+  background: var(--accent-color);
+  border-radius: 4px;
+}
+
+/* Wishlist modal overlay and content */
+.wishlist-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.wishlist-modal.hidden {
+  display: none;
+}
+.wishlist-content {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  border-radius: 8px;
+  padding: 1.5rem;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+  color: var(--text-color);
+}
+.dark-mode .wishlist-content {
+  background: rgba(30, 30, 30, 0.85);
+  color: var(--text-color);
+}
+.wishlist-close {
+  font-size: 1.2rem;
+  float: right;
+  cursor: pointer;
+}
+.wishlist-options {
+  margin-top: 0.5rem;
+  max-height: 200px;
+  overflow-y: auto;
+}
+.wishlist-options label {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+.wishlist-options input[type="checkbox"] {
+  margin-right: 0.5rem;
+}
+.wishlist-new-list {
+  margin-top: 0.8rem;
+  display: flex;
+  gap: 0.5rem;
+}
+.wishlist-new-list input {
+  flex: 1;
+  padding: 0.4rem;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+.wishlist-new-list button {
+  padding: 0.4rem 0.6rem;
+  background-color: var(--accent-color);
+  color: var(--background-color);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.wishlist-new-list button:hover {
+  filter: brightness(1.1);
+}
+.wishlist-action-buttons {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+.wishlist-action-buttons button {
+  padding: 0.4rem 0.7rem;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+}
+.wishlist-action-buttons #wishlist-save {
+  background-color: var(--accent-color);
+  color: var(--background-color);
+}
+.wishlist-action-buttons #wishlist-cancel {
+  background-color: #ccc;
+  color: #333;
+}
+.dark-mode .wishlist-action-buttons #wishlist-cancel {
+  background-color: #555;
+  color: #eee;
+}
+
+/* Full-screen reader styling */
+#reader {
+  background: var(--primary-color);
+  color: var(--text-color);
+  height: calc(100vh - 60px);
+  overflow-y: auto;
+  padding: 2rem;
+}
+.reader-container {
+  max-width: 700px;
+  margin: 0 auto;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--blur));
+  padding: 1.5rem;
+  border-radius: 20px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.25);
+}
+.close-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-color);
+  font-size: 1.5rem;
+  float: right;
+  cursor: pointer;
+}
+#reader-title {
+  margin-top: 0;
+}
+
+/* Book detail page layout */
+#book-page {
+  background: var(--primary-color);
+  color: var(--text-color);
+  padding: 1rem;
+}
+.book-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+.book-left {
+  flex: 2;
+  min-width: 300px;
+}
+.book-right {
+  flex: 1;
+  min-width: 250px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--blur));
+  padding: 1rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  position: relative;
+}
+/* Large hero banner on the book detail page */
+.book-hero-large {
+  width: 100%;
+  height: 240px;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Legacy small hero style (unused for book page but kept for other components) */
+.book-hero {
+  width: 100%;
+  height: 200px;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Wrapper for the hero image and arrows on the book page */
+.book-hero-wrapper {
+  position: relative;
+}
+.hero-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 2rem;
+  line-height: 1;
+  padding: 0.3rem 0.6rem;
+  background: rgba(0, 0, 0, 0.4);
+  color: #fff;
+  border-radius: 50%;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.2s;
+}
+.hero-arrow.left {
+  left: 12px;
+}
+.hero-arrow.right {
+  right: 12px;
+}
+.hero-arrow:hover {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+/* Fade animation for hero images when switching */
+.book-hero-large.fade {
+  opacity: 0.3;
+  transition: opacity 0.4s ease;
+}
+
+/* Review edit/delete buttons styling */
+/* Stylish buttons for review edit/delete links */
+.review-actions a {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  background-color: var(--accent-color);
+  color: var(--background-color);
+  text-decoration: none;
+  margin-right: 0.4rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+}
+.review-actions a:hover {
+  filter: brightness(1.1);
+}
+
+/* Limit height of reviews list and enable scrolling within */
+#book-reviews-list {
+  max-height: 300px;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+}
+
+/* Additional review interactions: heart and reply */
+.review-interactions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.2rem;
+  font-size: 0.8rem;
+  color: var(--accent-color);
+}
+.review-interactions span {
+  cursor: pointer;
+}
+
+/* Book actions bar with back and add buttons */
+.book-actions-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+.back-btn, .add-btn {
+  background: var(--accent-color);
+  border: none;
+  color: #fff;
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.back-btn:hover, .add-btn:hover {
+  background: #a686be;
+}
+.book-tabs {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.book-tab {
+  background: transparent;
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--text-color);
+  font-weight: 500;
+}
+.book-tab.active,
+.book-tab:hover {
+  background: var(--accent-color);
+  color: #fff;
+}
+.book-section {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--blur));
+  padding: 1rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+.book-section.hidden {
+  display: none;
+}
+#book-review-form {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+#book-review-input {
+  min-height: 80px;
+  padding: 0.5rem;
+  border-radius: 8px;
+  border: none;
+  background: rgba(255,255,255,0.5);
+  color: var(--text-color);
+}
+#book-review-form button {
+  align-self: flex-start;
+  background: var(--accent-color);
+  color: #fff;
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+#preview-end-message {
+  margin-top: 1rem;
+  text-align: center;
+}
+#preview-end-message p {
+  font-weight: 600;
+}
+#preview-end-message button {
+  margin-top: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: var(--accent-color);
+  border: none;
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.modal-content h2 {
+  margin-top: 0;
+}
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.stars {
+  display: flex;
+  gap: 0.3rem;
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+/* Generic star container */
+.stars span {
+  cursor: pointer;
+  transition: color 0.3s;
+}
+/* Remove old filled class; now each star will get classes full, half, empty */
+/* Stars in rating components. These apply to both direct children in .stars and star elements with the .star class */
+.stars span.full, .star.full {
+  color: var(--accent-color);
+  opacity: 1;
+}
+.stars span.half, .star.half {
+  color: var(--accent-color);
+  opacity: 0.5;
+}
+.stars span.empty, .star.empty {
+  color: #ccc;
+  opacity: 1;
+}
+
+.your-rating {
+  font-size: 0.9rem;
+  color: var(--text-color);
+}
+
+.preview-text {
+  font-style: italic;
+  color: var(--text-color);
+}
+
+.modal-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+/* Buttons in modal controls */
+.modal-controls button {
+  background: var(--accent-color);
+  border: none;
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.3s;
+}
+.modal-controls button:hover {
+  background: #a686be;
+}
+
+/* Library tabs */
+.library-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.lib-tab {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 8px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--blur));
+  color: var(--text-color);
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.3s, color 0.3s;
+}
+.lib-tab.active {
+  background: var(--accent-color);
+  color: #fff;
+}
+
+/* Wishlist lists bar for categorized wishlists */
+.wishlist-lists-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.5rem 0 1rem;
+}
+.wishlist-lists-bar button {
+  background: rgba(0, 0, 0, 0.05);
+  border: none;
+  color: var(--text-color);
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+}
+.wishlist-lists-bar button.active,
+.wishlist-lists-bar button:hover {
+  background: var(--accent-color);
+  color: #fff;
+}
+
+/* Tag styling within comments */
+.tag {
+  color: var(--accent-color);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Replies container */
+.replies {
+  margin-top: 0.3rem;
+}
+
+#save-to-library {
+  background: var(--accent-color);
+  border: none;
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+/* Publish form */
+form#publish-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-width: 500px;
+}
+
+form#publish-form label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.9rem;
+}
+
+form#publish-form input,
+form#publish-form textarea {
+  padding: 0.5rem;
+  margin-top: 0.3rem;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(10px);
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.earnings-info {
+  font-weight: 500;
+  color: #444;
+}
+
+form#publish-form button {
+  margin-top: 1rem;
+  padding: 0.6rem;
+  background: var(--accent-color);
+  border: none;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+form#publish-form button:hover {
+  background: #a686be;
+}
+
+#publish-success {
+  margin-top: 1rem;
+  padding: 0.8rem;
+  background: rgba(0, 255, 150, 0.3);
+  border-radius: 8px;
+  display: none;
+  color: #0a7248;
+  font-weight: 600;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hidden {
+  display: none;
+}
+
+/* Login page styles */
+#login {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  padding: 2rem;
+}
+
+/* Additional styles for review and reply interactions */
+.review-heart, .review-thumb, .review-reply, .review-toggle-replies {
+  margin-right: 0.6rem;
+  font-size: 0.8rem;
+  color: var(--accent-color);
+}
+.review-toggle-replies {
+  text-decoration: underline;
+}
+.reply-interactions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.2rem;
+  font-size: 0.8rem;
+  color: var(--accent-color);
+}
+.reply-interactions span {
+  cursor: pointer;
+}
+.replies-container {
+  margin-top: 0.4rem;
+  margin-left: 0.5rem;
+  border-left: 2px solid var(--accent-color);
+  padding-left: 0.5rem;
+}
+.reply-username {
+  cursor: pointer;
+  color: var(--accent-color);
+}
+
+.login-container {
+  max-width: 350px;
+  width: 100%;
+  padding: 2rem;
+  border-radius: 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--blur));
+}
+
+.login-container input {
+  padding: 0.6rem;
+  border-radius: 8px;
+  border: none;
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(10px);
+  font-family: inherit;
+  font-size: 1rem;
+}
+.login-container button {
+  padding: 0.6rem;
+  background: var(--accent-color);
+  border: none;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+.login-container button:hover {
+  background: #a686be;
+}
+
+/* Search page multi-select select boxes should be visually appealing */
+#search select[multiple] {
+  height: 2.2rem;
+}
+
+/* Home popular and recommend sections */
+#home-popular-section, #home-recommend-section {
+  margin-bottom: 2rem;
+}
+#home-popular-section h2, #home-recommend-section h2 {
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}

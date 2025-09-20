@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dreamy Book Social</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Chart.js from CDN for analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.3.0/dist/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <!-- Login page shown before accessing the main app -->
+    <section id="login" class="page active">
+      <div class="login-container glass">
+        <h1>DreamBooks</h1>
+        <p>Sign in or create your account to begin</p>
+        <input type="text" id="login-username" placeholder="Username" />
+        <input type="text" id="login-avatar" placeholder="Avatar image URL (optional)" />
+        <button id="login-btn">Enter</button>
+      </div>
+    </section>
+
+    <!-- Navigation bar only appears once logged in -->
+    <nav class="glass" id="navbar" style="display:none;">
+      <div class="logo">DreamBooks</div>
+      <ul>
+        <li><a href="#home" data-page="home" class="nav-link active">Home</a></li>
+        <li><a href="#search" data-page="search" class="nav-link">Search</a></li>
+        <li><a href="#library" data-page="library" class="nav-link">Library</a></li>
+        <li><a href="#publish" data-page="publish" class="nav-link">Publish</a></li>
+        <li><a href="#profile" data-page="profile" class="nav-link">Profile</a></li>
+        <li><a href="#settings" data-page="settings" class="nav-link">Settings</a></li>
+      </ul>
+    </nav>
+
+    <main id="main-content">
+      <section id="home" class="page active">
+        <h1>Discover</h1>
+        <!-- Popular or personalized sections shown dynamically -->
+        <div id="home-recommend-section" class="hidden">
+          <h2>Recommended for You</h2>
+          <div id="home-recommend-list" class="card-container"></div>
+        </div>
+        <div id="home-popular-section">
+          <h2>Popular Books</h2>
+          <div id="home-popular-list" class="card-container"></div>
+        </div>
+      </section>
+
+      <section id="library" class="page">
+        <h1>Your Library</h1>
+        <div class="library-tabs">
+          <button class="lib-tab active" data-lib="library">Library</button>
+          <button class="lib-tab" data-lib="wishlist">Wishlist</button>
+          <button class="lib-tab" data-lib="finished">Finished</button>
+        </div>
+        <!-- Wishlist list categories bar: shown when viewing wishlist -->
+        <div id="wishlist-lists-bar" class="wishlist-lists-bar hidden"></div>
+        <div id="library-list" class="card-container"></div>
+        <div id="wishlist-list" class="card-container hidden"></div>
+        <div id="finished-list" class="card-container hidden"></div>
+      </section>
+
+      <!-- Search page -->
+      <section id="search" class="page">
+        <h1>Search</h1>
+        <input type="text" id="search-query" placeholder="Search books..." />
+        <!-- Multi-select filters -->
+        <div class="filters">
+          <select id="search-genre" multiple>
+            <option value="">Genre</option>
+          </select>
+          <select id="search-trope" multiple>
+            <option value="">Trope</option>
+          </select>
+          <select id="search-relationship" multiple>
+            <option value="">Relationship</option>
+          </select>
+          <select id="search-mood" multiple>
+            <option value="">Mood</option>
+          </select>
+          <select id="search-tag" multiple>
+            <option value="">Tag</option>
+          </select>
+          <select id="search-word-count">
+            <option value="">Word Count</option>
+            <option value="<5000">&lt; 5k words</option>
+            <option value="5000-20000">5k–20k words</option>
+            <option value="20000-50000">20k–50k words</option>
+            <option value=">50000">&gt; 50k words</option>
+          </select>
+          <select id="sort-by">
+            <option value="relevance">Sort by Relevance</option>
+            <option value="popular">Sort by Popularity</option>
+          </select>
+        <select id="search-mature">
+          <option value="">Maturity</option>
+          <option value="mature">Mature</option>
+          <option value="non-mature">Non-mature</option>
+        </select>
+        </div>
+        <div id="search-results" class="card-container"></div>
+      </section>
+
+
+      <section id="publish" class="page">
+        <h1>Publish Your Book</h1>
+        <form id="publish-form">
+          <label>Title<input type="text" id="pub-title" required /></label>
+          <label>Author<input type="text" id="pub-author" required /></label>
+          <label>Genre
+            <input list="genre-list" id="pub-genre" required />
+            <datalist id="genre-list"></datalist>
+          </label>
+          <label>Trope
+            <input list="trope-list" id="pub-trope" />
+            <datalist id="trope-list"></datalist>
+          </label>
+          <label>Relationship
+            <input list="relation-list" id="pub-relationship" />
+            <datalist id="relation-list"></datalist>
+          </label>
+          <label>Mood
+            <input list="mood-list" id="pub-mood" />
+            <datalist id="mood-list"></datalist>
+          </label>
+          <label>Tags (comma-separated)<input type="text" id="pub-tags" /></label>
+          <label>Price ($)<input type="number" step="0.01" id="pub-price" required /></label>
+          <label>Description<textarea id="pub-description" rows="3" required></textarea></label>
+          <label>Preview (first paragraph)<textarea id="pub-preview" rows="3" required></textarea></label>
+          <label>Upload Preview File<input type="file" id="pub-preview-file" accept=".txt" /></label>
+          <label>Upload Full Book File<input type="file" id="pub-book-file" accept=".txt" /></label>
+          <label><input type="checkbox" id="pub-mature" /> Mark as Mature (18+)</label>
+          <p class="earnings-info">Estimated earnings: <span id="earnings">$0.00</span></p>
+          <button type="submit">Publish</button>
+        </form>
+        <div id="publish-success" class="hidden">Your book has been added to the marketplace!</div>
+      </section>
+
+      <!-- Profile page -->
+      <section id="profile" class="page">
+        <h1>Your Profile</h1>
+        <div id="profile-info"></div>
+        <button id="edit-profile">Edit Profile</button>
+        <div id="friends-section">
+          <h2>Friends</h2>
+          <div id="friends-list"></div>
+          <input type="text" id="search-users" placeholder="Search users..." />
+          <div id="user-results"></div>
+        </div>
+        <div id="author-section">
+          <h2>Your Published Books</h2>
+          <div id="author-books"></div>
+        </div>
+
+        <!-- Reading analytics on profile -->
+        <div id="profile-analytics-section">
+          <h2>Your Reading Insights</h2>
+          <p id="analytics-privacy-note"></p>
+          <canvas id="profileChart" width="400" height="400"></canvas>
+        </div>
+      </section>
+
+      <!-- Settings page -->
+      <section id="settings" class="page">
+        <h1>Settings</h1>
+        <div class="settings-option">
+          <label>
+            <input type="checkbox" id="toggle-dark" /> Enable Dark Mode
+          </label>
+        </div>
+        <div class="settings-option">
+          <label>Privacy:
+            <select id="privacy-select">
+              <option value="public">Public Profile</option>
+              <option value="friends">Friends Only</option>
+              <option value="private">Private</option>
+            </select>
+          </label>
+        </div>
+        <div class="settings-option">
+          <label>
+            <input type="checkbox" id="hide-mature" /> Hide Mature Content
+          </label>
+        </div>
+        <h2>Your Reading Statistics</h2>
+        <div id="settings-analytics"></div>
+      </section>
+    </main>
+
+    <!-- Book detail modal -->
+    <div id="modal" class="modal hidden">
+      <div class="modal-content glass">
+        <span id="close-modal" class="close">&times;</span>
+        <!-- Image slider -->
+        <div id="modal-images" class="image-slider"></div>
+        <span class="image-arrow left" id="image-left">&#8249;</span>
+        <span class="image-arrow right" id="image-right">&#8250;</span>
+        <h2 id="modal-title"></h2>
+        <p id="modal-author"></p>
+        <p id="modal-price" class="price"></p>
+        <p id="modal-description"></p>
+        <div class="modal-controls">
+          <div class="stars" id="rating-stars"></div>
+          <button id="read-preview-btn">Read Preview</button>
+          <button id="read-book-btn" class="hidden">Read Book</button>
+          <button id="save-to-library">Purchase</button>
+          <button id="bookmark-btn">Add to Wishlist</button>
+        </div>
+        <!-- Reviews section -->
+        <div id="reviews-section">
+          <h3>Reviews</h3>
+          <!-- Existing reviews are rendered into this list -->
+          <div id="reviews-list"></div>
+          <!-- Rating control for posting a new review -->
+          <div id="post-review-rating" class="stars"></div>
+          <textarea id="review-input" placeholder="Write your review..."></textarea>
+          <button id="submit-review">Post Review</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full-screen reader page -->
+    <section id="reader" class="page">
+      <div class="reader-container">
+        <button id="exit-reader" class="close-btn">&times;</button>
+        <h2 id="reader-title"></h2>
+        <div id="reader-text" class="reading-text"></div>
+        <div id="reader-progress-bar" class="progress-container">
+          <div id="reader-progress" class="progress"></div>
+        </div>
+        <div id="reader-controls" class="reader-controls">
+          <button id="prev-page">Previous</button>
+          <span id="page-info">Page 1 / 1</span>
+          <button id="next-page">Next</button>
+        </div>
+        <div id="preview-end-message" class="hidden">
+          <p>You have reached the end of the preview.</p>
+          <button id="buy-book-btn">Buy the book to continue reading</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wishlist selection modal -->
+    <div id="wishlist-modal" class="wishlist-modal hidden">
+      <div class="wishlist-content glass">
+        <span id="wishlist-close" class="wishlist-close">&times;</span>
+        <h3>Select Wishlist Lists</h3>
+        <div id="wishlist-options" class="wishlist-options"></div>
+        <div class="wishlist-new-list">
+          <input type="text" id="wishlist-new-name" placeholder="New list name" />
+          <button id="wishlist-add-list">Add List</button>
+        </div>
+        <div class="wishlist-action-buttons">
+          <button id="wishlist-save">Save</button>
+          <button id="wishlist-cancel">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- User profile/author modal -->
+    <div id="user-modal" class="modal hidden">
+      <div class="modal-content glass">
+        <span id="close-user-modal" class="close">&times;</span>
+        <div id="user-modal-content"></div>
+      </div>
+    </div>
+
+    <!-- Book detail page -->
+    <section id="book-page" class="page">
+      <!-- Hero and image slider wrapper -->
+      <div class="book-hero-wrapper">
+        <div id="book-hero" class="book-hero-large"></div>
+        <span id="book-image-left" class="hero-arrow left">&#8249;</span>
+        <span id="book-image-right" class="hero-arrow right">&#8250;</span>
+      </div>
+      <div class="book-container">
+        <!-- Left pane: details and reviews -->
+        <div class="book-left">
+          <div class="book-tabs">
+            <button class="book-tab active" data-tab="details">Details</button>
+            <button class="book-tab" data-tab="reviews">Reviews</button>
+          </div>
+          <div id="book-details" class="book-section"></div>
+          <div id="book-reviews-section" class="book-section hidden">
+            <div id="book-reviews-list"></div>
+            <div id="book-review-form">
+              <div id="book-review-input-section">
+                <div id="book-review-rating" class="stars"></div>
+                <textarea id="book-review-input" placeholder="Write your review..."></textarea>
+                <!-- Optional attachment upload for images or gifs -->
+                <input type="file" id="book-review-attachment" accept="image/*" />
+                <button id="book-submit-review">Post Review</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Right pane: information and actions -->
+        <div class="book-right">
+          <div class="book-actions-bar">
+            <button id="back-button" class="back-btn">Back</button>
+            <button id="add-to-library-btn" class="add-btn">＋</button>
+          </div>
+          <h2 id="book-title"></h2>
+          <p id="book-author" class="book-author"></p>
+          <p id="book-price" class="price"></p>
+          <p id="book-rating-info" class="rating-info"></p>
+          <p id="book-description"></p>
+          <div id="book-actions" class="modal-controls"></div>
+        </div>
+      </div>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>

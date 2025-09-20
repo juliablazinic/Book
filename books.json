@@ -1,0 +1,24 @@
+[
+  {
+    "id": "1",
+    "title": "Magic Dreamland",
+    "author": "Ava Night",
+    "price": 6.99,
+    "genre": "Fantasy",
+    "tags": ["dream", "magic", "adventure"],
+    "description": "In a world where dreams spill into reality, a young heroine must restore the balance before the nightmares consume everything.",
+    "image": "style_image.jpeg",
+    "preview": "The mist curled around the old oak tree as Lucy stepped into the clearing..."
+  },
+  {
+    "id": "2",
+    "title": "Places With Stories",
+    "author": "Ben Walker",
+    "price": 4.49,
+    "genre": "Romance",
+    "tags": ["travel", "soulmates", "journey"],
+    "description": "Two strangers meet in a faraway city and discover their lives are entwined by stories from another time.",
+    "image": "style_image.jpeg",
+    "preview": "The sun dipped behind the pyramids, casting golden shadows on the water. Sara couldn’t shake the feeling that she’d been here before..."
+  }
+]
